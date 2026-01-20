@@ -1,9 +1,11 @@
 import { Component, HostListener, Input, isWritableSignal, Signal, signal, WritableSignal } from '@angular/core';
 import { Navbar } from '../navbar/navbar';
+import { CommonModule } from '@angular/common';
+import { TrimPipe } from '../customPipe/trim-pipe';
 
 @Component({
   selector: 'app-about',
-  imports: [Navbar],
+  imports: [Navbar , CommonModule , TrimPipe],
   standalone: true,
   templateUrl: './about.html',
   styleUrl: './about.css',
@@ -57,5 +59,15 @@ this.show.set(status)
 username = signal('Rimsha');
 
 // two way data binding 
+
+// pipes 
+  title = 'rimsha';
+  price = 1234.5;
+  today = new Date();
+  percent = 0.3495;
+
+  user =  signal({name:'rimsha' , age :24 , education : 'BA'});
+
+  para = 'Lorem ipsum dolor sit, amet consectetur adipisicing elit. Et provident, harum cupiditate placeat ex facilis.'
 
 }

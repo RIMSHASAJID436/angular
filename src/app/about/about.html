@@ -1,56 +1,52 @@
-  <app-navbar></app-navbar>
+<app-navbar></app-navbar>
 
 <div class="d-flex justify-between">
 
-<div class="counter-container text-center py-5">
-  <h1 class="display-4 mb-4">🔥 Counter 🔥</h1>
+  <div class="counter-container text-center py-5">
+    <h1 class="display-4 mb-4">🔥 Counter 🔥</h1>
 
-  <div class="counter-value mb-4">
-    <h2>{{ counter }}</h2>
+    <div class="counter-value mb-4">
+      <h2>{{ counter }}</h2>
+    </div>
+
+    <div class="d-flex justify-content-center gap-3">
+      <button class="btn btn-counter btn-decrement" [style.backgroundColor]="bg" (click)="decrementValue()"
+        [disabled]="counter === 0">
+        -
+      </button>
+
+      <button class="btn btn-counter btn-increment" [style.backgroundColor]="bg" (click)="incrementValue()">
+        +
+      </button>
+    </div>
   </div>
-
-  <div class="d-flex justify-content-center gap-3">
-    <button class="btn btn-counter btn-decrement" [style.backgroundColor]="bg" (click)="decrementValue()"
-      [disabled]="counter === 0">
-      -
-    </button>
-
-    <button class="btn btn-counter btn-increment" [style.backgroundColor]="bg" (click)="incrementValue()">
-      +
-    </button>
-  </div>
-</div>
-<!------------- parent to child data transfer -------->
-<!-- <input type="text" placeholder="Enter Something" #inputFeild (keyup)="0">
+  <!------------- parent to child data transfer -------->
+  <!-- <input type="text" placeholder="Enter Something" #inputFeild (keyup)="0">
 
 <app-cards [messageProp]="inputFeild.value"></app-cards> -->
 
-<!------------- property binding  ------------------>
-<div class="card">
+  <!------------- property binding  ------------------>
+  <div class="card">
 
-  <h2 class="title">Property Binding Demo</h2>
+    <h2 class="title">Property Binding Demo</h2>
 
-  <div class="input-group mb-4">
-    <input
-      type="text"
-      class="input"
-      [value]="username()"
-      (input)="username.set($event.target.value)"
-      placeholder="Type your name..."
-    >
-    <button class="btn reset" (click)="username.set('')">Reset</button>
-  </div>
+    <div class="input-group mb-4">
+      <input type="text" class="input" [value]="username()" (input)="username.set($event.target.value)"
+        placeholder="Type your name...">
+      <button class="btn reset" (click)="username.set('')">Reset</button>
+    </div>
 
-  @if(show()) {
+    @if(show()) {
     <p class="content mb-0">{{ username() }}</p>
     <p class="content">
       Hello! Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptatum exercitationem dolorem rem animi iusto
-      voluptatibus reprehenderit facere ipsam facilis. Ipsa? Lorem ipsum dolor sit amet consectetur adipisicing elit. Aut,
+      voluptatibus reprehenderit facere ipsam facilis. Ipsa? Lorem ipsum dolor sit amet consectetur adipisicing elit.
+      Aut,
       necessitatibus.
     </p>
     <button class="btn toggle" (click)="ShowContent(false)">Show Less</button>
-  }
-  @else {
+    }
+    @else {
     <p class="content mb-0"> {{ username() }}</p>
 
     <p class="content short">
@@ -58,9 +54,26 @@
       Hello! Lorem ipsum dolor sit amet consectetur adipisicing elit. Aut, necessitatibus.
     </p>
     <button class="btn toggle" (click)="ShowContent(true)">Show More</button>
-  }
+    }
+
+  </div>
 
 </div>
+<h2 class="text-center">Angular Pipes</h2>
 
-
-</div>
+<h4>
+  {{ title | uppercase }}
+</h4>
+<h4>
+  {{ price | currency:'EUR' }}
+</h4>
+<h4>
+{{ today | date:'short' }}
+</h4><h4>
+{{ percent | percent:'1.0-2'  }}
+</h4>
+<h4><p>Name: {{ user().name }}</p>
+<p>Age: {{ user().age }}</p>
+<p>Education: {{ user().education }}</p>
+</h4>
+<p>{{para | titlecase |trim :10}}</p>
