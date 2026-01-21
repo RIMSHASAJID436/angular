@@ -1,79 +1,159 @@
 <app-navbar></app-navbar>
 
-<div class="d-flex justify-between">
+<div class="container mt-5">
 
-  <div class="counter-container text-center py-5">
-    <h1 class="display-4 mb-4">🔥 Counter 🔥</h1>
+  <!-- COUNTER SECTION -->
+  <div class="row align-items-center section-box">
 
-    <div class="counter-value mb-4">
-      <h2>{{ counter }}</h2>
+    <!-- Left: Counter -->
+    <div class="col-md-6">
+      <div class="counter-card text-center">
+        <h1 class="mb-4">🔥 Counter 🔥</h1>
+        <h2 class="counter-value">{{ counter }}</h2>
+
+        <div class="d-flex justify-content-center gap-3 mt-4">
+          <button class="btn btn-decrement" [disabled]="counter === 0" [style.backgroundColor]="bg"
+            (click)="decrementValue()">-</button>
+
+          <button class="btn btn-increment" [style.backgroundColor]="bg" (click)="incrementValue()">+</button>
+        </div>
+      </div>
     </div>
 
-    <div class="d-flex justify-content-center gap-3">
-      <button class="btn btn-counter btn-decrement" [style.backgroundColor]="bg" (click)="decrementValue()"
-        [disabled]="counter === 0">
-        -
-      </button>
-
-      <button class="btn btn-counter btn-increment" [style.backgroundColor]="bg" (click)="incrementValue()">
-        +
-      </button>
+    <!-- Right: Counter Description -->
+    <div class="col-md-6">
+      <div class="info-card">
+        <h3>Counter Features</h3>
+        <ul>
+          <li>Increment & Decrement functionality</li>
+          <li>Prevent negative values</li>
+          <li>Dynamic button color (Hover / Click)</li>
+          <li>Disabled button at zero</li>
+          <li>Event binding & HostListener used</li>
+        </ul>
+      </div>
     </div>
+
   </div>
+
   <!------------- parent to child data transfer -------->
   <!-- <input type="text" placeholder="Enter Something" #inputFeild (keyup)="0">
 
 <app-cards [messageProp]="inputFeild.value"></app-cards> -->
 
   <!------------- property binding  ------------------>
-  <div class="card">
+  <!-- PROPERTY & TWO WAY BINDING -->
+  <div class="row align-items-center section-box h-100vh mt-5">
 
-    <h2 class="title">Property Binding Demo</h2>
-
-    <div class="input-group mb-4">
-      <input type="text" class="input" [value]="username()" (input)="username.set($event.target.value)"
-        placeholder="Type your name...">
-      <button class="btn reset" (click)="username.set('')">Reset</button>
+    <!-- Left: Description -->
+    <div class="col-md-6">
+      <div class="info-card">
+        <h3>Data Binding Used</h3>
+        <ul>
+          <li>Property Binding</li>
+          <li>Two Way Data Binding using Signals</li>
+          <li>Live text update on input</li>
+          <li>Conditional rendering using if </li>
+        </ul>
+      </div>
     </div>
 
-    @if(show()) {
-    <p class="content mb-0">{{ username() }}</p>
-    <p class="content">
-      Hello! Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptatum exercitationem dolorem rem animi iusto
-      voluptatibus reprehenderit facere ipsam facilis. Ipsa? Lorem ipsum dolor sit amet consectetur adipisicing elit.
-      Aut,
-      necessitatibus.
-    </p>
-    <button class="btn toggle" (click)="ShowContent(false)">Show Less</button>
-    }
-    @else {
-    <p class="content mb-0"> {{ username() }}</p>
+    <!-- Right: Input & Output -->
+    <div class="binding-card col-md-6 ">
+      <h4 class="mb-3">Two Way Data Binding (Signals)</h4>
 
-    <p class="content short">
+      <div class="input-group mb-3">
+        <input type="text" class="form-control" placeholder="Type your name..." [value]="username()"
+          (input)="username.set($event.target.value)">
+        <button class="btn btn-outline-danger" (click)="username.set('')">
+          Reset
+        </button>
+      </div>
 
-      Hello! Lorem ipsum dolor sit amet consectetur adipisicing elit. Aut, necessitatibus.
-    </p>
-    <button class="btn toggle" (click)="ShowContent(true)">Show More</button>
-    }
+
+      <p class="live-text">
+        Hello <strong>{{ username() }}</strong>
+      </p>
+
+      @if(show()){
+      <p class="content">
+        Full content lorem ipsum dolor sit amet consectetur adipisicing elit.
+      </p>
+      <button class="btn toggle" (click)="ShowContent(false)">Show Less</button>
+      }
+      @else{
+      <p class="content short">
+        Short lorem ipsum content.
+      </p>
+      <button class="btn toggle" (click)="ShowContent(true)">Show More</button>
+      }
+    </div>
 
   </div>
 
-</div>
-<h2 class="text-center">Angular Pipes</h2>
+  <div class="pipes-section mt-5 mb-5">
+    <h2 class="text-center mb-4">Angular Pipes Demo</h2>
 
-<h4>
-  {{ title | uppercase }}
-</h4>
-<h4>
-  {{ price | currency:'EUR' }}
-</h4>
-<h4>
-{{ today | date:'short' }}
-</h4><h4>
-{{ percent | percent:'1.0-2'  }}
-</h4>
-<h4><p>Name: {{ user().name }}</p>
-<p>Age: {{ user().age }}</p>
-<p>Education: {{ user().education }}</p>
-</h4>
-<p>{{para | titlecase |trim :10}}</p>
+    <div class="row">
+
+      <div class="col-md-4">
+        <div class="pipe-card">
+          <h5>Custom Pipes</h5>
+          <p>{{ title | uppercase }}</p>
+        <!-- custom pipe -->
+          {{ para | trim:45 | titlecase }}
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="pipe-card">
+          <h5>Number Pipes</h5>
+          <p>{{ price | currency:'EUR' }}</p>
+          <p>{{ percent | percent:'1.0-2' }}</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="pipe-card lh-1">
+          <h5>Date Pipe</h5>
+          <p>Short Date: {{ today | date:'short' }}</p>
+          <p>Medium Date: {{ today | date:'medium' }}</p>
+          <!-- <p>Long Date{{ today | date:'long' }}</p> -->
+
+        </div>
+      </div>
+
+
+      <!-- JSON PIPE -->
+       <div class="col-md-4">
+      <div class="pipe-card mt-4 ">
+        <h5>JSON Pipe</h5>
+        <pre>{{ user().name }}</pre>
+        <pre>{{ user().age }}</pre>
+        <pre>{{ user().education }}</pre>
+      </div>
+      </div>
+
+      <!-- SLICE PIPE -->
+       <div class="col-md-4">
+      <div class="pipe-card mt-4 ">
+        <h5>Slice Pipe</h5>
+        <ul>
+          @for(item of items | slice:0:4; track $index){
+          <li>{{ item }}</li>
+          }
+        </ul>
+      </div>
+      </div>
+             <div class="col-md-4">
+
+          <div class="pipe-card mt-4 ">
+        <h5>Async Pipe</h5>
+       
+      </div>
+      </div>
+    </div>
+
+
+  </div>
+</div>

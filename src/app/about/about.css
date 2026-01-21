@@ -146,4 +146,49 @@
 .content.short {
   color: #777;
 }
+.section-box {
+  background: #f8f9fa;
+  padding: 30px;
+  border-radius: 16px;
+}
+
+.counter-card,
+.binding-card,
+.info-card,
+.pipe-card {
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.counter-value {
+  font-size: 48px;
+  font-weight: bold;
+}
+
+.btn-increment,
+.btn-decrement {
+  color: #fff;
+  padding: 12px 25px;
+  border-radius: 30px;
+  border: none;
+}
+
+.btn.toggle {
+  margin-top: 10px;
+  background: #0d6efd;
+  color: white;
+  border-radius: 20px;
+}
+
+.live-text {
+  font-size: 20px;
+  color: #198754;
+}
+
+.pipe-card h5 {
+  margin-bottom: 15px;
+  color: #0d6efd;
+}
 

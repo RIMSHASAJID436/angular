@@ -1,11 +1,11 @@
 import { Component, HostListener, Input, isWritableSignal, Signal, signal, WritableSignal } from '@angular/core';
 import { Navbar } from '../navbar/navbar';
-import { CommonModule } from '@angular/common';
+import { CommonModule, SlicePipe } from '@angular/common';
 import { TrimPipe } from '../customPipe/trim-pipe';
 
 @Component({
   selector: 'app-about',
-  imports: [Navbar , CommonModule , TrimPipe],
+  imports: [Navbar , CommonModule , TrimPipe , SlicePipe],
   standalone: true,
   templateUrl: './about.html',
   styleUrl: './about.css',
@@ -66,8 +66,10 @@ username = signal('Rimsha');
   today = new Date();
   percent = 0.3495;
 
-  user =  signal({name:'rimsha' , age :24 , education : 'BA'});
+  user =  signal({name:'rimsha' , age :24 , education : 'Engineer'});
 
-  para = 'Lorem ipsum dolor sit, amet consectetur adipisicing elit. Et provident, harum cupiditate placeat ex facilis.'
+  para = 'Lorem ipsum dolor sit, amet consectetur adipisicing elit. Et provident, harum cupiditate placeat ex facilis.';
+
+  items = ['apple' , 'banana' ,'mango' , 'cherry', 'blueberry'];
 
 }
