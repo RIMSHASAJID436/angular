@@ -1,60 +1,67 @@
 <app-navbar></app-navbar>
 
-<div class="container mt-5">
-  <div class="row justify-content-center">
-    <div class="col-md-6">
+<div class="page-bg ">
+  <div class="glass-form">
 
-      <div class="card shadow-sm p-4">
-        <h2 class="card-title text-center mb-4">Contact Form</h2>
+    <div class="form-header">
+      <!-- SVG ICON -->
+      <svg width="44" height="44" viewBox="0 0 24 24" fill="none">
+        <path
+          d="M12 12c2.761 0 5-2.239 5-5s-2.239-5-5-5-5 2.239-5 5 2.239 5 5 5zM12 14c-4.418 0-8 2.239-8 5v1h16v-1c0-2.761-3.582-5-8-5z"
+          fill="white" />
+      </svg>
+      <h2>Contact Form</h2>
+      <p>Let’s connect with us</p>
+    </div>
 
-        <form [formGroup]="loginForm" (ngSubmit)="handleLogin()">
+    <form [formGroup]="loginForm" (ngSubmit)="handleLogin()">
 
-          <!-- Name -->
-          <div class="mb-3">
-            <label for="name" class="form-label">Name</label>
-            <input
-              type="text"
-              id="name"
-              formControlName="name"
-              class="form-control"
-              placeholder="Enter your name"
-            >
-          </div>
+      <!-- Name -->
+      <div class="mb-3">
+        <label class="form-label">Name</label>
+        <input type="text" formControlName="name" class="form-control">
 
-          <!-- Email -->
-          <div class="mb-3">
-            <label for="email" class="form-label">Email</label>
-            <input
-              type="email"
-              id="email"
-              formControlName="email"
-              class="form-control"
-              placeholder="Enter your email"
-            >
-          </div>
-
-          <!-- Password -->
-          <div class="mb-3">
-            <label for="password" class="form-label">Password</label>
-            <input
-              type="password"
-              id="password"
-              formControlName="password"
-              class="form-control"
-              placeholder="Enter your password"
-            >
-          </div>
-
-          <!-- Submit Button -->
-          <div class="d-grid">
-            <button type="submit" class="btn btn-primary btn-block">
-              Submit
-            </button>
-          </div>
-
-        </form>
+        @if(loginForm.controls['name'].touched || loginForm.controls['name'].dirty){
+          @if(loginForm.controls['name'].errors?.['required']){
+            <span class="text-danger">This Field Is Required</span>
+          }
+          @else if(loginForm.controls['name'].errors?.['minlength']){
+            <span class="text-danger">This Field minimum 10 char Required</span>
+          }
+        }
       </div>
 
-    </div>
+      <!-- Email -->
+      <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input type="email" formControlName="email" class="form-control">
+
+        @if(loginForm.controls['email'].touched || loginForm.controls['email'].dirty){
+          @if(loginForm.controls['email'].errors?.['email']){
+            <span class="text-danger">Email Should be Valid</span>
+          }
+        }
+      </div>
+
+      <!-- Password -->
+      <div class="mb-3">
+        <label class="form-label">Password</label>
+        <input type="password" formControlName="password" class="form-control">
+
+        @if(loginForm.controls['password'].touched || loginForm.controls['password'].dirty){
+          @if(loginForm.controls['password'].errors?.['required']){
+            <span class="text-danger">This Field Is Required</span>
+          }
+          @else if(loginForm.controls['password'].errors?.['minlength']){
+            <span class="text-danger">This Field minimum 8 char Required</span>
+          }
+        }
+      </div>
+
+      <button class="btn submit-btn" [disabled]="loginForm.invalid">
+        Submit
+      </button>
+
+    </form>
   </div>
 </div>

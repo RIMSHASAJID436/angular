@@ -1,8 +1,7 @@
 import { Component } from '@angular/core';
 import { Navbar } from '../navbar/navbar';
-import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { join } from 'path';
-import { json } from 'stream/consumers';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+
 
 @Component({
   selector: 'app-contact',
@@ -13,9 +12,9 @@ import { json } from 'stream/consumers';
 export class Contact {
 
   loginForm = new FormGroup({
-    name: new FormControl(''),
-    email: new FormControl(''),
-    password: new FormControl('')
+    name: new FormControl('',[Validators.required,Validators.minLength(4)]),
+    email: new FormControl('',[Validators.email]),
+    password: new FormControl('',[Validators.required,Validators.minLength(8)])
   });
 
   handleLogin() {
