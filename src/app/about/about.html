@@ -100,7 +100,7 @@
         <div class="pipe-card">
           <h5>Custom Pipes</h5>
           <p>{{ title | uppercase }}</p>
-        <!-- custom pipe -->
+          <!-- custom pipe -->
           {{ para | trim:45 | titlecase }}
         </div>
       </div>
@@ -125,33 +125,105 @@
 
 
       <!-- JSON PIPE -->
-       <div class="col-md-4">
-      <div class="pipe-card mt-4 ">
-        <h5>JSON Pipe</h5>
-        <pre>{{ user().name }}</pre>
-        <pre>{{ user().age }}</pre>
-        <pre>{{ user().education }}</pre>
-      </div>
+      <div class="col-md-4">
+        <div class="pipe-card mt-4 ">
+          <h5>JSON Pipe</h5>
+          <pre>{{ user().name }}</pre>
+          <pre>{{ user().age }}</pre>
+          <pre>{{ user().education }}</pre>
+        </div>
       </div>
 
       <!-- SLICE PIPE -->
-       <div class="col-md-4">
-      <div class="pipe-card mt-4 ">
-        <h5>Slice Pipe</h5>
-        <ul>
-          @for(item of items | slice:0:4; track $index){
-          <li>{{ item }}</li>
-          }
-        </ul>
+      <div class="col-md-4">
+        <div class="pipe-card mt-4 ">
+          <h5>Slice Pipe</h5>
+          <ul>
+            @for(item of items | slice:0:4; track $index){
+            <li>{{ item }}</li>
+            }
+          </ul>
+        </div>
       </div>
-      </div>
-             <div class="col-md-4">
 
-          <div class="pipe-card mt-4 ">
-        <h5>Async Pipe</h5>
-       
+      <!--Watch Async Tutorial  https://www.youtube.com/watch?v=WuQyVKcl6FM -->
+      <!-- Async Pipe with as keyword -->
+      <div class="col-md-4">
+        <div class="pipe-card mt-4">
+          <h5>Async Pipe With as Keyword</h5>
+
+          @if (userDetails | async; as user) {
+          <p>Name: {{ user.name }}</p>
+          <p>Education: {{ user.education }}</p>
+          <p>Age: {{ user.age }}</p>
+          } @else {
+          <p>Loading user details...</p>
+          }
+        </div>
       </div>
+      <!-- Async Pipe for observables -->
+
+      <div class="col-md-4">
+
+        <div class="pipe-card mt-4">
+          <h5>Async Pipe With as Observables </h5>
+
+          <p>Message Without Async Pipe: {{msg1}}</p>
+          <p>Message with of() but Without Async Pipe : {{msg2}}</p>
+          <p>Message with Async Pipe : {{msg2 | async}}</p>
+
+        </div>
+
       </div>
+  
+      <!-- Async Pipe with Observable API -->
+      <div class="col-md-4">
+        <div class="pipe-card mt-4">
+          <h5>Async Pipe with Observable (API)</h5>
+
+          @if (posts$ | async; as posts) {
+          <p>Total Posts: {{ posts.length }}</p>
+          <ul>
+            @for (post of posts.slice(0, 2); track $index) {
+            <li><strong>{{ post.title }}</strong></li>
+            }
+          </ul>
+          } @else {
+          <p>Loading posts...</p>
+          }
+        </div>
+      </div>
+      <!-- Async Pipe with Promise API -->
+      <div class="col-md-4">
+        <div class="pipe-card mt-4">
+          <h5>Async Pipe with Promise (API)</h5>
+
+          @if (postsPromise | async; as postsData) {
+          <p>Total Posts: {{ postsData.length }}</p>
+          <ul>
+            @for (post of postsData.slice(0, 2); track $index) {
+            <li><strong>{{ post.title }}</strong></li>
+            }
+          </ul>
+          } @else {
+          <p>Loading posts from Promise...</p>
+          }
+        </div>
+      </div>
+    <!-- Async Pipe with promise -->
+
+      <div class="col-md-4">
+
+        <div class="pipe-card mt-4">
+          <h5>Async Pipe With Promise </h5>
+          <p>Total Students Without async Pipe : {{TotalStd}}</p>
+          <p>Total Students With async Pipe : {{TotalStd | async}}</p>
+
+
+        </div>
+
+      </div>
+
     </div>
 
 

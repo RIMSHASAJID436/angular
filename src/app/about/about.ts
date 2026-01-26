@@ -2,10 +2,13 @@ import { Component, HostListener, Input, isWritableSignal, Signal, signal, Writa
 import { Navbar } from '../navbar/navbar';
 import { CommonModule, SlicePipe } from '@angular/common';
 import { TrimPipe } from '../customPipe/trim-pipe';
+import { from, Observable, of } from 'rxjs';
+import { resolve } from 'path';
+import { rejects } from 'assert';
 
 @Component({
   selector: 'app-about',
-  imports: [Navbar , CommonModule , TrimPipe , SlicePipe],
+  imports: [Navbar, CommonModule, TrimPipe, SlicePipe],
   standalone: true,
   templateUrl: './about.html',
   styleUrl: './about.css',
@@ -45,31 +48,61 @@ export class About {
   setValue(val: string) {
     this.name.set(val);
   }
-  reset(){
+  reset() {
     this.name.set('');
   }
 
   show = signal(false);
-  ShowContent(status:boolean){
-this.show.set(status)
+  ShowContent(status: boolean) {
+    this.show.set(status)
   }
   // property binding
-  
-// two way data binding 
-username = signal('Rimsha');
 
-// two way data binding 
+  // two way data binding 
+  username = signal('Rimsha');
 
-// pipes 
+  // two way data binding 
+
+  // pipes 
+  // titlecase uppercase lowercase 3no use kr skty h 
   title = 'rimsha';
+  // number
   price = 1234.5;
+  // date 
   today = new Date();
+  // percent
   percent = 0.3495;
-
-  user =  signal({name:'rimsha' , age :24 , education : 'Engineer'});
-
+  // json
+  user = signal({ name: 'rimsha', age: 24, education: 'Engineer' });
+  // custom pipe trimtext
   para = 'Lorem ipsum dolor sit, amet consectetur adipisicing elit. Et provident, harum cupiditate placeat ex facilis.';
-
-  items = ['apple' , 'banana' ,'mango' , 'cherry', 'blueberry'];
-
+  // slice
+  items = ['apple', 'banana', 'mango', 'cherry', 'blueberry'];
+  // async observables
+  msg1 = 'Msg without of()'
+  msg2 = of('Message With Of()');
+  // async with promise
+  students = ['Rimsha', 'Sara'];
+  TotalStd = new Promise((resolve, reject) => {
+    setTimeout(() => {
+      if (this.students && Array.isArray(this.students)) {
+        resolve(this.students.length);
+      } else {
+        reject('Student List Not Found');
+      }
+    },2000)
+  })
+  // async as keywrd 
+  userDetails = of({
+    name: 'rimsha sajid',
+    education: 'BA',
+    age: 24
+  })
+// Async Pipe with API data (JSONPlaceholder)
+  posts$: Observable<any[]> = from(
+    fetch('https://jsonplaceholder.typicode.com/posts').then(res => res.json())
+  );
+ // Async Pipe with Promise (same API)
+  postsPromise = fetch('https://jsonplaceholder.typicode.com/posts')
+    .then(res => res.json());
 }
